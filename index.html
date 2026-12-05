@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>E-Voting OSIS SMAN 2 CIMALAKA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
@@ -17,20 +17,20 @@
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
         .hidden { display: none !important; }
-        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
-        #reader { width: 100%; border-radius: 12px; overflow: hidden; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        #reader video { object-fit: cover; width: 100%; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        #reader { width: 100%; border-radius: 12px; overflow: hidden; border: none; background: #111827; min-height: 240px; }
+        #reader video { object-fit: cover; width: 100% !important; max-height: 300px !important; }
         .paslon-img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px 8px 0 0; }
-        .stat-card { transition: all 0.3s ease; }
+        .stat-card { transition: transform 0.2s ease; }
         .stat-card:hover { transform: scale(1.02); }
-        .bg-pattern { background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px); background-size: 16px 16px; }
+        .bg-pattern { background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 16px 16px; }
         
         @keyframes floating {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-            100% { transform: translateY(0px); }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
         }
-        .animate-floating { animation: floating 3s ease-in-out infinite; }
+        .animate-floating { animation: floating 3s ease-in-out infinite; will-change: transform; }
 
         #menu-liveboard:fullscreen {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -83,31 +83,40 @@
         
         <!-- MENU PEMILIH -->
         <div id="menu-pemilih" class="menu-section">
-            <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 rounded-2xl shadow-lg overflow-hidden mb-6 relative">
+            <div id="hero-banner" class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 rounded-2xl shadow-lg overflow-hidden mb-6 relative">
                 <div class="absolute inset-0 bg-pattern opacity-30"></div>
-                <div class="px-4 py-8 md:py-10 text-center relative z-10 flex flex-col items-center">
-                    <img src="https://www.dropbox.com/scl/fi/blt4cfhsjxfm4afd82g6o/Logo-Dll-3.png?rlkey=uz8fu7x6d1snrqfsmw3r5lqw8&st=ljyg9gln&raw=1" alt="Logo SMAN 2 Cimalaka" class="h-20 w-20 md:h-24 md:w-24 mb-4 drop-shadow-xl bg-white/20 p-2 rounded-full backdrop-blur-sm border border-white/30">
-                    <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white mb-2 tracking-tight drop-shadow-md leading-tight">
+                <div class="px-4 py-7 md:py-9 text-center relative z-10 flex flex-col items-center">
+                    <img src="https://www.dropbox.com/scl/fi/blt4cfhsjxfm4afd82g6o/Logo-Dll-3.png?rlkey=uz8fu7x6d1snrqfsmw3r5lqw8&st=ljyg9gln&raw=1" alt="Logo SMAN 2 Cimalaka" class="h-20 w-20 md:h-24 md:w-24 mb-4 drop-shadow-md bg-white/20 p-2 rounded-full border border-white/30">
+                    <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white mb-2 tracking-tight leading-tight">
                         PEMILIHAN KETUA & WAKIL OSIS
                     </h1>
-                    <h2 class="text-lg md:text-2xl font-semibold text-yellow-400 mb-6 drop-shadow-sm">
+                    <h2 class="text-lg md:text-2xl font-semibold text-yellow-400 mb-5">
                         SMA Negeri 2 Cimalaka
                     </h2>
-                    <div class="inline-block bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-6 py-2 text-white font-bold tracking-widest text-xs md:text-sm shadow-inner">
+                    <div class="inline-block bg-blue-950/60 border border-white/20 rounded-full px-6 py-2 text-white font-bold tracking-widest text-xs md:text-sm">
                         <i class="fas fa-calendar-alt mr-2"></i> PERIODE 2026 - 2027
                     </div>
                 </div>
             </div>
             
-            <div id="scanner-container" class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100 max-w-xl mx-auto relative overflow-hidden">
-                <div class="text-center mb-6">
+            <div id="scanner-container" class="bg-white p-5 md:p-8 rounded-2xl shadow-md border border-gray-100 max-w-xl mx-auto relative overflow-hidden">
+                <div class="text-center mb-5">
                     <h3 class="text-xl md:text-2xl font-bold text-gray-800"><i class="fas fa-expand text-blue-600 mr-2"></i>Verifikasi Pemilih</h3>
-                    <p class="text-gray-500 mt-2 text-sm md:text-base">Arahkan QR Code pada kartu Anda ke kamera.</p>
+                    <p class="text-gray-500 mt-1 text-sm md:text-base">Arahkan QR Code pada kartu Anda ke kamera.</p>
                 </div>
-                <div class="border-4 border-dashed border-blue-200 rounded-xl p-2 bg-blue-50 mx-auto w-full max-w-sm">
+                <div class="border-4 border-dashed border-blue-200 rounded-xl p-2 bg-gray-900 mx-auto w-full max-w-sm">
                     <div id="reader"></div>
                 </div>
-                <div class="mt-6 flex items-center justify-center text-xs md:text-sm text-gray-500 bg-gray-50 py-2 md:py-3 rounded-lg px-2 text-center">
+                <!-- Kontrol Kamera Manual (Mencegah Lag/Crash di HP & Tablet) -->
+                <div class="mt-4 flex justify-center gap-2">
+                    <button onclick="startScanner()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs md:text-sm font-semibold hover:bg-blue-700 transition shadow-sm">
+                        <i class="fas fa-camera mr-1"></i> Aktifkan Kamera
+                    </button>
+                    <button onclick="stopScanner()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-xs md:text-sm font-semibold hover:bg-gray-300 transition">
+                        <i class="fas fa-stop-circle mr-1"></i> Jeda Kamera
+                    </button>
+                </div>
+                <div class="mt-5 flex items-center justify-center text-xs md:text-sm text-gray-500 bg-gray-50 py-2 md:py-3 rounded-lg px-2 text-center">
                     <i class="fas fa-shield-alt text-green-500 mr-2 text-base md:text-lg"></i>
                     <span>Sistem dilindungi enkripsi. 1 Pemilih = 1 Suara.</span>
                 </div>
@@ -162,15 +171,18 @@
                         </div>
 
                         <div class="flex flex-col lg:flex-row justify-between items-center mb-6 gap-4">
-                            <h2 class="text-lg md:text-xl font-bold text-gray-800 self-start lg:self-center">Manajemen Pemilih</h2>
-                            <div class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
-                                <select id="filter-status-pemilih" class="border rounded px-3 py-2 text-sm bg-white flex-1 sm:flex-none text-gray-700 font-medium" onchange="renderTableSiswa()">
+                            <h2 class="text-lg md:text-xl font-bold text-gray-800 self-start lg:self-center">
+                                Manajemen Pemilih <span class="text-sm font-normal text-gray-500">(<span id="jumlah-filtered">0</span> data)</span>
+                            </h2>
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-2 w-full lg:w-auto">
+                                <input type="text" id="search-pemilih" oninput="renderTableSiswa(true)" placeholder="Cari Nama / NISN..." class="border rounded px-3 py-2 text-sm bg-white flex-1 sm:flex-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <select id="filter-status-pemilih" class="border rounded px-3 py-2 text-sm bg-white flex-1 sm:flex-none text-gray-700 font-medium" onchange="renderTableSiswa(true)">
                                     <option value="ALL">Semua Status</option>
                                     <option value="BELUM">Belum Memilih</option>
                                     <option value="SUDAH">Sudah Memilih</option>
                                 </select>
                                 
-                                <select id="filter-kelas-cetak" class="border rounded px-3 py-2 text-sm bg-white flex-1 sm:flex-none" onchange="renderTableSiswa()">
+                                <select id="filter-kelas-cetak" class="border rounded px-3 py-2 text-sm bg-white flex-1 sm:flex-none" onchange="renderTableSiswa(true)">
                                     <option value="ALL">Semua Kelas</option>
                                 </select>
                                 <button onclick="cetakKartuSiswa()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition flex items-center justify-center shadow w-full sm:w-auto text-sm md:text-base"><i class="fas fa-id-card mr-2"></i> Cetak Kartu</button>
@@ -299,9 +311,26 @@
     let dataVoting = [];
     let activePemilih = null;
     let html5QrcodeScanner = null;
+    let isScannerStarting = false;
     let votingChart = null;
+    let currentMenu = 'pemilih';
+
+    // Pagination untuk menjaga RAM HP/Tablet tetap ringan
+    let currentPage = 1;
+    const rowsPerPage = 50;
 
     Chart.register(ChartDataLabels);
+
+    // Helper format URL Foto (mendukung link Google Drive & anti-broken image)
+    function formatFotoUrl(url, fallback = 'https://via.placeholder.com/400x300.png?text=Foto+Paslon') {
+        if (!url || String(url).trim() === '') return fallback;
+        const cleanUrl = String(url).trim();
+        const driveMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch && cleanUrl.includes('drive.google.com')) {
+            return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w600`;
+        }
+        return cleanUrl;
+    }
 
     function toggleFullScreen() {
         const liveboardEl = document.getElementById('menu-liveboard');
@@ -315,11 +344,23 @@
     }
 
     function switchMenu(menu) {
+        currentMenu = menu;
         document.querySelectorAll('.menu-section').forEach(el => el.classList.add('hidden'));
         document.getElementById(`menu-${menu}`).classList.remove('hidden');
-        if(menu === 'pemilih') startScanner();
-        else stopScanner();
-        if(menu === 'liveboard') updateLiveBoard();
+
+        if (menu === 'pemilih') {
+            startScanner();
+        } else {
+            stopScanner();
+        }
+
+        // Lazy render: hanya render DOM untuk menu yang sedang dibuka
+        if (menu === 'panitia') {
+            renderTableSiswa(false);
+            renderTableKandidat();
+        } else if (menu === 'liveboard') {
+            updateLiveBoard();
+        }
     }
 
     function switchAdminTab(tabId) {
@@ -333,45 +374,95 @@
         document.getElementById(`btn-${tabId}`).classList.remove('text-gray-500', 'hover:bg-gray-50');
     }
 
+    function populateKelasDropdown() {
+        const selectKelas = document.getElementById('filter-kelas-cetak');
+        const currentVal = selectKelas.value;
+        const kelasSet = new Set(dataSiswa.map(s => s.kelas));
+        const optionsHtml = ['<option value="ALL">Semua Kelas</option>']
+            .concat([...kelasSet].sort().map(kelas => `<option value="${kelas}">${kelas}</option>`));
+        selectKelas.innerHTML = optionsHtml.join('');
+        if ([...kelasSet].includes(currentVal)) selectKelas.value = currentVal;
+    }
+
     async function fetchData(showLoading = false) {
-        if(showLoading) {
+        if (showLoading) {
             Swal.fire({ title: 'Memuat Data...', text: 'Tunggu sebentar...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         }
         try {
-            const response = await fetch(WEB_APP_URL);
+            const response = await fetch(`${WEB_APP_URL}?t=${Date.now()}`);
             const data = await response.json();
             dataSiswa = data.siswa || [];
             dataKandidat = data.kandidat || [];
             dataVoting = data.voting || [];
-            renderTableSiswa();
-            renderTableKandidat();
-            updateLiveBoard();
-            if(showLoading) Swal.close();
+
+            populateKelasDropdown();
+
+            // Hanya render menu yang sedang aktif agar tidak membebani RAM HP/Tablet
+            if (currentMenu === 'panitia') {
+                renderTableSiswa(false);
+                renderTableKandidat();
+            } else if (currentMenu === 'liveboard') {
+                updateLiveBoard();
+            }
+
+            if (showLoading) Swal.close();
         } catch (error) {
             console.error(error);
-            if(showLoading) Swal.fire('Error', 'Gagal terhubung ke server.', 'error');
+            if (showLoading) Swal.fire('Error', 'Gagal terhubung ke server.', 'error');
         }
     }
 
-    function startScanner() {
+    // --- QR SCANNER RINGAN & ANTI-CRASH ---
+    async function startScanner() {
         document.getElementById('scanner-container').classList.remove('hidden');
         document.getElementById('kandidat-container').classList.add('hidden');
-        const heroBanner = document.querySelector('.bg-gradient-to-br');
-        if(heroBanner) heroBanner.classList.remove('hidden');
-        if (!html5QrcodeScanner) html5QrcodeScanner = new Html5Qrcode("reader");
+        const heroBanner = document.getElementById('hero-banner');
+        if (heroBanner) heroBanner.classList.remove('hidden');
 
-        const config = { fps: 20, qrbox: { width: 250, height: 250 } };
-        html5QrcodeScanner.start({ facingMode: "environment" }, config, 
-            (decodedText) => { stopScanner(); handleScan(decodedText); },
-            (error) => {} 
-        ).catch(err => console.error("Kamera gagal dimulai:", err));
-    }
+        if (isScannerStarting) return;
+        if (!html5QrcodeScanner) html5QrcodeScanner = new Html5Qrcode("reader", { verbose: false });
+        if (html5QrcodeScanner.isScanning) return;
 
-    function stopScanner() {
-        if (html5QrcodeScanner && html5QrcodeScanner.isScanning) {
-            html5QrcodeScanner.stop().then(() => html5QrcodeScanner.clear()).catch(console.error);
+        isScannerStarting = true;
+        // FPS diturunkan ke 8 agar CPU & baterai HP/tablet tidak panas dan crash
+        const config = { fps: 8, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 };
+
+        try {
+            await html5QrcodeScanner.start(
+                { facingMode: "environment" },
+                config,
+                async (decodedText) => {
+                    await stopScanner();
+                    handleScan(decodedText);
+                },
+                () => {}
+            );
+        } catch (err) {
+            console.warn("Kamera gagal dimulai atau menunggu izin:", err);
+        } finally {
+            isScannerStarting = false;
         }
     }
+
+    async function stopScanner() {
+        if (html5QrcodeScanner && html5QrcodeScanner.isScanning) {
+            try {
+                await html5QrcodeScanner.stop();
+                html5QrcodeScanner.clear();
+            } catch (err) {
+                console.warn(err);
+            }
+        }
+    }
+
+    // Matikan kamera otomatis saat pengguna pindah tab/minimize browser di HP
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopScanner();
+        } else if (currentMenu === 'pemilih' && !activePemilih) {
+            startScanner();
+        }
+    });
 
     function resetScanner() {
         activePemilih = null;
@@ -379,11 +470,11 @@
     }
 
     function handleScan(decodedText) {
-        if(!decodedText.startsWith("EVOTING-")) {
+        if (!decodedText.startsWith("EVOTING-")) {
             Swal.fire('QR Tidak Valid', 'Gunakan QR resmi dari panitia', 'error').then(() => startScanner());
             return;
         }
-        const nisn = decodedText.replace("EVOTING-", "");
+        const nisn = decodedText.replace("EVOTING-", "").trim();
         const siswa = dataSiswa.find(s => String(s.nisn) === String(nisn));
 
         if (!siswa) {
@@ -397,8 +488,8 @@
 
         activePemilih = siswa;
         document.getElementById('nama-pemilih-aktif').innerHTML = `<i class="fas fa-user-check mr-2 text-green-600"></i>${siswa.nama} <span class="text-sm font-normal text-gray-600">(${siswa.kelas})</span>`;
-        const heroBanner = document.querySelector('.bg-gradient-to-br');
-        if(heroBanner) heroBanner.classList.add('hidden'); 
+        const heroBanner = document.getElementById('hero-banner');
+        if (heroBanner) heroBanner.classList.add('hidden');
         document.getElementById('scanner-container').classList.add('hidden');
         document.getElementById('kandidat-container').classList.remove('hidden');
         renderKandidatCards();
@@ -406,15 +497,15 @@
 
     function renderKandidatCards() {
         const container = document.getElementById('kandidat-list');
-        container.innerHTML = '';
-        dataKandidat.forEach(k => {
-            const fotoUrl = k.foto ? k.foto : 'https://via.placeholder.com/400x300.png?text=Foto+Paslon';
-            container.innerHTML += `
+        const sorted = [...dataKandidat].sort((a, b) => a.id - b.id);
+        const cardsHtml = sorted.map(k => {
+            const fotoUrl = formatFotoUrl(k.foto);
+            return `
                 <div class="bg-white rounded-xl shadow-lg border-t-8 border-blue-600 card-hover relative overflow-hidden flex flex-col">
                     <div class="absolute top-2 left-2 z-10 bg-yellow-400 text-blue-900 font-black w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xl md:text-2xl shadow-md border-2 border-white">
                         ${k.id}
                     </div>
-                    <img src="${fotoUrl}" alt="Foto Paslon ${k.id}" class="paslon-img bg-gray-200">
+                    <img src="${fotoUrl}" loading="lazy" alt="Foto Paslon ${k.id}" class="paslon-img bg-gray-200" onerror="this.src='https://via.placeholder.com/400x300.png?text=Paslon+${k.id}'">
                     <div class="p-4 md:p-5 flex-grow flex flex-col">
                         <div class="text-center mb-3 border-b pb-3">
                             <h3 class="text-lg md:text-xl font-bold text-gray-800">${k.ketua}</h3>
@@ -435,6 +526,7 @@
                 </div>
             `;
         });
+        container.innerHTML = cardsHtml.join('');
     }
 
     function confirmVote(kandidatId) {
@@ -460,12 +552,12 @@
                 body: JSON.stringify({ action: 'vote', nisn: activePemilih.nisn, kandidatId: kandidatId })
             });
             const resData = await response.json();
-            if(resData.status === "success") {
+            if (resData.status === "success") {
                 Swal.fire({
                     title: 'Pilihan Sah!',
                     text: 'Terima kasih atas partisipasi Anda.',
                     icon: 'success',
-                    timer: 3000,
+                    timer: 2500,
                     showConfirmButton: false
                 }).then(() => {
                     fetchData(false);
@@ -482,15 +574,15 @@
         const btn = e.target.querySelector('button'); btn.disabled = true;
         const data = {
             action: 'addSiswa',
-            nisn: document.getElementById('input-nisn').value,
-            nama: document.getElementById('input-nama').value.toUpperCase(),
-            kelas: document.getElementById('input-kelas').value.toUpperCase()
+            nisn: document.getElementById('input-nisn').value.trim(),
+            nama: document.getElementById('input-nama').value.toUpperCase().trim(),
+            kelas: document.getElementById('input-kelas').value.toUpperCase().trim()
         };
         Swal.fire({ title: 'Menyimpan...', didOpen: () => Swal.showLoading() });
         try {
             const response = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(data) });
             const res = await response.json();
-            if(res.status === "success") {
+            if (res.status === "success") {
                 Swal.fire('Sukses', 'Data disimpan', 'success');
                 e.target.reset();
                 fetchData();
@@ -501,20 +593,20 @@
 
     function handleExcelImport(event) {
         const file = event.target.files[0];
-        if(!file) return;
+        if (!file) return;
 
         const reader = new FileReader();
         reader.onload = async function(e) {
             const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, {type: 'array'});
+            const workbook = XLSX.read(data, { type: 'array' });
             const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-            const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1}); 
-            if(jsonData.length < 2) return Swal.fire('Gagal', 'File kosong/format salah.', 'error');
+            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+            if (jsonData.length < 2) return Swal.fire('Gagal', 'File kosong/format salah.', 'error');
 
             let siswaArray = [];
-            for(let i = 1; i < jsonData.length; i++) {
+            for (let i = 1; i < jsonData.length; i++) {
                 const row = jsonData[i];
-                if(row.length >= 3 && row[0]) {
+                if (row.length >= 3 && row[0]) {
                     siswaArray.push({
                         nisn: String(row[0]).trim(),
                         nama: String(row[1]).trim().toUpperCase(),
@@ -522,7 +614,7 @@
                     });
                 }
             }
-            if(siswaArray.length === 0) return Swal.fire('Gagal', 'Tidak ada data valid.', 'error');
+            if (siswaArray.length === 0) return Swal.fire('Gagal', 'Tidak ada data valid.', 'error');
 
             Swal.fire({ title: `Import ${siswaArray.length} Data...`, didOpen: () => Swal.showLoading() });
             try {
@@ -531,12 +623,12 @@
                     body: JSON.stringify({ action: 'addSiswaBatch', siswaArray: siswaArray })
                 });
                 const res = await response.json();
-                if(res.status === "success") {
+                if (res.status === "success") {
                     Swal.fire('Sukses', `${siswaArray.length} data masuk!`, 'success');
                     fetchData();
                 } else throw new Error(res.message);
-            } catch(error) { Swal.fire('Error', 'Gagal import.', 'error'); }
-            event.target.value = ""; 
+            } catch (error) { Swal.fire('Error', 'Gagal import.', 'error'); }
+            event.target.value = "";
         };
         reader.readAsArrayBuffer(file);
     }
@@ -547,17 +639,17 @@
         const data = {
             action: 'addKandidat',
             id: document.getElementById('input-no-urut').value,
-            ketua: document.getElementById('input-ketua').value.toUpperCase(),
-            wakil: document.getElementById('input-wakil').value.toUpperCase(),
-            visi: document.getElementById('input-visi').value,
-            misi: document.getElementById('input-misi').value,
-            foto: document.getElementById('input-foto').value || ''
+            ketua: document.getElementById('input-ketua').value.toUpperCase().trim(),
+            wakil: document.getElementById('input-wakil').value.toUpperCase().trim(),
+            visi: document.getElementById('input-visi').value.trim(),
+            misi: document.getElementById('input-misi').value.trim(),
+            foto: document.getElementById('input-foto').value.trim() || ''
         };
         Swal.fire({ title: 'Menyimpan...', didOpen: () => Swal.showLoading() });
         try {
             const response = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(data) });
             const res = await response.json();
-            if(res.status === "success") {
+            if (res.status === "success") {
                 Swal.fire('Sukses', 'Kandidat tersimpan', 'success');
                 e.target.reset();
                 fetchData();
@@ -566,29 +658,45 @@
         btn.disabled = false;
     });
 
-    function renderTableSiswa() {
+    function changePage(page) {
+        currentPage = page;
+        renderTableSiswa(false);
+    }
+
+    function renderTableSiswa(resetPage = true) {
+        if (resetPage) currentPage = 1;
+
         const tbody = document.getElementById('table-siswa');
-        tbody.innerHTML = '';
-        const kelasSet = new Set();
         const filterKelas = document.getElementById('filter-kelas-cetak').value;
         const filterStatus = document.getElementById('filter-status-pemilih').value;
+        const searchInput = document.getElementById('search-pemilih');
+        const keyword = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
-        let filteredData = dataSiswa.filter(s => {
-            let matchKelas = (filterKelas === 'ALL') || (s.kelas === filterKelas);
+        const filteredData = dataSiswa.filter(s => {
+            const matchKelas = (filterKelas === 'ALL') || (s.kelas === filterKelas);
             let matchStatus = true;
-            if(filterStatus === 'BELUM') matchStatus = !s.hasVoted;
-            if(filterStatus === 'SUDAH') matchStatus = s.hasVoted;
-            return matchKelas && matchStatus;
+            if (filterStatus === 'BELUM') matchStatus = !s.hasVoted;
+            if (filterStatus === 'SUDAH') matchStatus = s.hasVoted;
+            const matchSearch = !keyword || String(s.nama).toLowerCase().includes(keyword) || String(s.nisn).toLowerCase().includes(keyword);
+            return matchKelas && matchStatus && matchSearch;
         });
 
-        dataSiswa.forEach(s => kelasSet.add(s.kelas));
+        const countEl = document.getElementById('jumlah-filtered');
+        if (countEl) countEl.innerText = filteredData.length;
 
-        filteredData.forEach(s => {
-            const statusBadge = s.hasVoted 
-                ? '<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-green-100 text-green-800 border border-green-200"><i class="fas fa-check-circle mr-1 mt-0.5"></i> Sudah</span>' 
+        const totalPages = Math.max(1, Math.ceil(filteredData.length / rowsPerPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const start = (currentPage - 1) * rowsPerPage;
+        const pageData = filteredData.slice(start, start + rowsPerPage);
+
+        const rowsHtml = pageData.map(s => {
+            const statusBadge = s.hasVoted
+                ? '<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-green-100 text-green-800 border border-green-200"><i class="fas fa-check-circle mr-1 mt-0.5"></i> Sudah</span>'
                 : '<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200"><i class="fas fa-times-circle mr-1 mt-0.5"></i> Belum</span>';
 
-            tbody.innerHTML += `
+            return `
                 <tr class="border-b hover:bg-gray-50">
                     <td class="p-3">${s.nisn}</td>
                     <td class="p-3 font-semibold text-gray-800">${s.nama}</td>
@@ -606,22 +714,29 @@
             `;
         });
 
-        const selectKelas = document.getElementById('filter-kelas-cetak');
-        if(selectKelas.options.length <= 1) {
-            selectKelas.innerHTML = '<option value="ALL">Semua Kelas</option>';
-            [...kelasSet].sort().forEach(kelas => selectKelas.innerHTML += `<option value="${kelas}">${kelas}</option>`);
+        if (filteredData.length > rowsPerPage) {
+            rowsHtml.push(`
+                <tr class="bg-gray-50">
+                    <td colspan="5" class="p-3 text-center">
+                        <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled class="px-3 py-1 bg-gray-200 text-gray-400 rounded mr-2 text-xs md:text-sm"' : 'class="px-3 py-1 bg-blue-600 text-white rounded mr-2 text-xs md:text-sm hover:bg-blue-700"'}>Prev</button>
+                        <span class="text-xs md:text-sm font-semibold text-gray-700">Halaman ${currentPage} / ${totalPages}</span>
+                        <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled class="px-3 py-1 bg-gray-200 text-gray-400 rounded ml-2 text-xs md:text-sm"' : 'class="px-3 py-1 bg-blue-600 text-white rounded ml-2 text-xs md:text-sm hover:bg-blue-700"'}>Next</button>
+                    </td>
+                </tr>
+            `);
         }
+
+        tbody.innerHTML = rowsHtml.join('');
     }
 
     function renderTableKandidat() {
         const tbody = document.getElementById('table-kandidat');
-        tbody.innerHTML = '';
-        dataKandidat.sort((a,b) => a.id - b.id).forEach(k => {
-            const thumbUrl = k.foto ? k.foto : 'https://via.placeholder.com/50';
-            tbody.innerHTML += `
+        const rowsHtml = [...dataKandidat].sort((a, b) => a.id - b.id).map(k => {
+            const thumbUrl = formatFotoUrl(k.foto, 'https://via.placeholder.com/50');
+            return `
                 <tr class="border-b hover:bg-gray-50">
                     <td class="p-3 font-bold text-center align-top">${k.id}</td>
-                    <td class="p-3 align-top"><img src="${thumbUrl}" class="w-12 h-12 object-cover rounded shadow-sm"></td>
+                    <td class="p-3 align-top"><img src="${thumbUrl}" loading="lazy" class="w-12 h-12 object-cover rounded shadow-sm" onerror="this.src='https://via.placeholder.com/50'"></td>
                     <td class="p-3 align-top">
                         <div class="font-bold text-gray-800 text-sm">K: ${k.ketua}</div>
                         <div class="text-xs text-gray-600">W: ${k.wakil}</div>
@@ -633,17 +748,29 @@
                 </tr>
             `;
         });
+        tbody.innerHTML = rowsHtml.join('');
     }
 
     function cetakKartuSiswa(kelasFilter = null, singleNisn = null) {
-        if(dataSiswa.length === 0) return Swal.fire('Kosong', 'Belum ada data', 'info');
+        if (dataSiswa.length === 0) return Swal.fire('Kosong', 'Belum ada data', 'info');
         let targetFilter = kelasFilter || document.getElementById('filter-kelas-cetak').value;
         let dataToPrint = dataSiswa;
-        if(singleNisn) dataToPrint = dataSiswa.filter(s => String(s.nisn) === String(singleNisn));
-        else if(targetFilter !== "ALL") dataToPrint = dataSiswa.filter(s => s.kelas === targetFilter);
-        if(dataToPrint.length === 0) return Swal.fire('Kosong', 'Tidak ada data', 'info');
+        if (singleNisn) dataToPrint = dataSiswa.filter(s => String(s.nisn) === String(singleNisn));
+        else if (targetFilter !== "ALL") dataToPrint = dataSiswa.filter(s => s.kelas === targetFilter);
+        if (dataToPrint.length === 0) return Swal.fire('Kosong', 'Tidak ada data', 'info');
 
         let printWindow = window.open('', '_blank');
+        if (!printWindow) return Swal.fire('Popup Diblokir', 'Izinkan popup browser untuk mencetak.', 'warning');
+
+        const cards = dataToPrint.map(s => {
+            let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 130, level: 'H' });
+            return `
+                <div class="card"><div class="header">KARTU PEMILIH E-VOTING</div><div class="sub-header">OSIS SMAN 2 CIMALAKA</div>
+                <div class="qr-container"><img src="${qr.toDataURL('image/png')}"></div>
+                <div class="nama">${s.nama}</div><div class="info">${s.nisn} | ${s.kelas}</div>
+                <div class="note">* Berlaku 1 kali di bilik suara.<br>* Jaga kerahasiaan kartu.</div></div>`;
+        });
+
         let htmlContent = `
         <html><head><title>Kartu Pemilih</title>
         <style>
@@ -656,16 +783,7 @@
             .info { font-size: 13px; margin-bottom: 10px; }
             .qr-container { display: flex; justify-content: center; margin-bottom: 5px; }
             .note { font-size: 10px; color: #555; } img { border: 1px solid #ddd; padding: 5px; }
-        </style></head><body><div class="grid">`;
-        dataToPrint.forEach(s => {
-            let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 130, level: 'H' });
-            htmlContent += `
-                <div class="card"><div class="header">KARTU PEMILIH E-VOTING</div><div class="sub-header">OSIS SMAN 2 CIMALAKA</div>
-                <div class="qr-container"><img src="${qr.toDataURL('image/png')}"></div>
-                <div class="nama">${s.nama}</div><div class="info">${s.nisn} | ${s.kelas}</div>
-                <div class="note">* Berlaku 1 kali di bilik suara.<br>* Jaga kerahasiaan kartu.</div></div>`;
-        });
-        htmlContent += `</div><script>window.onload=function(){window.print();};<\/script></body></html>`;
+        </style></head><body><div class="grid">${cards.join('')}</div><script>window.onload=function(){window.print();};<\/script></body></html>`;
         printWindow.document.write(htmlContent); printWindow.document.close();
     }
 
@@ -705,7 +823,6 @@
             cancelButtonText: 'Batal',
             focusConfirm: false,
             preConfirm: () => {
-                // Tanggal titimangsa otomatis dibuat sesuai tanggal hari ini saat cetak
                 const titimangsaOtomatis = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
                 return {
                     ketua: document.getElementById('swal-ketua').value,
@@ -719,40 +836,101 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 const info = result.value;
-                if(type === 'undangan') cetakSuratUndanganMassal(info);
-                else if(type === 'undangan-single') cetakSuratUndanganSingle(extraParam, info);
-                else if(type === 'laporan') executeCetakLaporanStatus(info);
-                else if(type === 'rekap') executeCetakRekapitulasi(info);
+                if (type === 'undangan') cetakSuratUndanganMassal(info);
+                else if (type === 'undangan-single') cetakSuratUndanganSingle(extraParam, info);
+                else if (type === 'laporan') executeCetakLaporanStatus(info);
+                else if (type === 'rekap') executeCetakRekapitulasi(info);
             }
         });
     }
 
     // --- CETAK SURAT UNDANGAN PEMILIH (DENGAN INFO PASLON & QR BESAR) ---
     function cetakSuratUndanganMassal(info) {
-        if(dataSiswa.length === 0) return Swal.fire('Kosong', 'Belum ada data pemilih', 'info');
+        if (dataSiswa.length === 0) return Swal.fire('Kosong', 'Belum ada data pemilih', 'info');
         const filterKelas = document.getElementById('filter-kelas-cetak').value;
         let dataToPrint = filterKelas === 'ALL' ? dataSiswa : dataSiswa.filter(s => s.kelas === filterKelas);
-        if(dataToPrint.length === 0) return Swal.fire('Kosong', 'Tidak ada data pemilih pada kelas ini', 'info');
+        if (dataToPrint.length === 0) return Swal.fire('Kosong', 'Tidak ada data pemilih pada kelas ini', 'info');
 
         renderAndOpenPrintWindowForUndangan(dataToPrint, info);
     }
 
     function cetakSuratUndanganSingle(nisn, info) {
         let siswa = dataSiswa.find(s => String(s.nisn) === String(nisn));
-        if(!siswa) return Swal.fire('Error', 'Data pemilih tidak ditemukan', 'error');
+        if (!siswa) return Swal.fire('Error', 'Data pemilih tidak ditemukan', 'error');
         renderAndOpenPrintWindowForUndangan([siswa], info);
     }
 
     function renderAndOpenPrintWindowForUndangan(listSiswa, info) {
         const logoOsisUrl = "https://www.dropbox.com/scl/fi/blt4cfhsjxfm4afd82g6o/Logo-Dll-3.png?rlkey=uz8fu7x6d1snrqfsmw3r5lqw8&st=ljyg9gln&raw=1";
         
-        let paslonHtmlList = '';
-        dataKandidat.sort((a,b) => a.id - b.id).forEach(k => {
-            paslonHtmlList += `<li><b>Paslon 0${k.id}:</b> ${k.ketua} & ${k.wakil}</li>`;
-        });
+        const paslonHtmlList = [...dataKandidat].sort((a, b) => a.id - b.id)
+            .map(k => `<li><b>Paslon 0${k.id}:</b> ${k.ketua} & ${k.wakil}</li>`).join('');
 
         let printWindow = window.open('', '_blank');
-        
+        if (!printWindow) return Swal.fire('Popup Diblokir', 'Izinkan popup browser untuk mencetak.', 'warning');
+
+        const pages = [];
+        for (let i = 0; i < listSiswa.length; i++) {
+            let s = listSiswa[i];
+            let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 140, level: 'H' });
+            
+            pages.push(`
+            <div class="page-card">
+                <div>
+                    <div class="kop">
+                        <img src="${logoOsisUrl}" alt="Logo OSIS">
+                        <h2>ORGANISASI SISWA INTRA SEKOLAH (OSIS)</h2>
+                        <h1>PANITIA PEMILIHAN KETUA & WAKIL KETUA OSIS</h1>
+                        <p>SMA NEGERI 2 CIMALAKA - Jl. Margamukti Licin No. 96, Cimalaka - Sumedang 45353</p>
+                    </div>
+
+                    <div class="title">SURAT UNDANGAN PEMILIHAN E-VOTING OSIS</div>
+                    <div class="doc-num">Nomor: 001/PAN-EVOTING/OSIS/SMAN2/2026</div>
+
+                    <p style="margin: 2px 0 3px 0; font-size: 9pt;">Kepada Yth.<br><b>Bapak/Ibu/Sdr/i. ${s.nama} (${s.kelas})</b><br>di Tempat</p>
+
+                    <p style="margin: 2px 0 3px 0; font-size: 8.5pt; text-align: justify;">Dengan hormat, sehubungan dengan Demokrasi Sekolah Pemilihan OSIS SMAN 2 Cimalaka Periode 2026/2027, Anda diundang menggunakan hak suara elektronik dengan daftar Paslon berikut:</p>
+
+                    <div class="paslon-box">
+                        <b>Kandidat Pasangan Calon:</b>
+                        <ul>${paslonHtmlList}</ul>
+                    </div>
+
+                    <div class="content-box" style="margin-top: 4px;">
+                        <div class="text-details">
+                            <table class="schedule-table">
+                                <tr><td style="width: 34%;"><b>Hari / Tanggal</b></td><td>: ${info.tanggalPemilih}</td></tr>
+                                <tr><td><b>Waktu</b></td><td>: 08.00 - 14.00 WIB</td></tr>
+                                <tr><td><b>Tempat</b></td><td>: Bilik Suara SMAN 2 Cimalaka</td></tr>
+                            </table>
+                        </div>
+                        <div class="qr-box">
+                            <img src="${qr.toDataURL('image/png')}"><br>
+                            <span style="font-size: 7pt; font-weight: bold;">SCAN QR ABSEN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="ttd-table">
+                    <tr>
+                        <td>
+                            Sumedang, ${info.titimangsa}<br><b>Ketua Panitia E-Voting</b>
+                            <div class="space-ttd"></div>
+                            <b>${info.ketua}</b><br>
+                            NIS. ${info.nisn}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            `);
+
+            if (i < listSiswa.length - 1 && i % 2 === 0) {
+                pages.push(`<div class="divider"></div>`);
+            } else if (i < listSiswa.length - 1 && i % 2 !== 0) {
+                pages.push(`<div style="page-break-after: always;"></div>`);
+            }
+        }
+
         let htmlContent = `
         <html>
         <head>
@@ -782,73 +960,8 @@
                 .space-ttd { height: 28px; }
             </style>
         </head>
-        <body>
-        `;
+        <body>${pages.join('')}<script>window.onload = function() { window.print(); };<\/script></body></html>`;
 
-        for (let i = 0; i < listSiswa.length; i++) {
-            let s = listSiswa[i];
-            let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 140, level: 'H' });
-            
-            htmlContent += `
-            <div class="page-card">
-                <div>
-                    <div class="kop">
-                        <img src="${logoOsisUrl}" alt="Logo OSIS">
-                        <h2>ORGANISASI SISWA INTRA SEKOLAH (OSIS)</h2>
-                        <h1>PANITIA PEMILIHAN KETUA & WAKIL KETUA OSIS</h1>
-                        <p>SMA NEGERI 2 CIMALAKA - Jl. Margamukti Licin No. 96, Cimalaka - Sumedang 45353</p>
-                    </div>
-
-                    <div class="title">SURAT UNDANGAN PEMILIHAN E-VOTING OSIS</div>
-                    <div class="doc-num">Nomor: 001/PAN-EVOTING/OSIS/SMAN2/2026</div>
-
-                    <p style="margin: 2px 0 3px 0; font-size: 9pt;">Kepada Yth.<br><b>Bapak/Ibu/Sdr/i. ${s.nama} (${s.kelas})</b><br>di Tempat</p>
-
-                    <p style="margin: 2px 0 3px 0; font-size: 8.5pt; text-align: justify;">Dengan hormat, sehubungan dengan Demokrasi Sekolah Pemilihan OSIS SMAN 2 Cimalaka Periode 2026/2027, Anda diundang menggunakan hak suara elektronik dengan daftar Paslon berikut:</p>
-
-                    <div class="paslon-box">
-                        <b>Kandidat Pasangan Calon:</b>
-                        <ul>
-                            ${paslonHtmlList}
-                        </ul>
-                    </div>
-
-                    <div class="content-box" style="margin-top: 4px;">
-                        <div class="text-details">
-                            <table class="schedule-table">
-                                <tr><td style="width: 34%;"><b>Hari / Tanggal</b></td><td>: ${info.tanggalPemilih}</td></tr>
-                                <tr><td><b>Waktu</b></td><td>: 08.00 - 14.00 WIB</td></tr>
-                                <tr><td><b>Tempat</b></td><td>: Bilik Suara SMAN 2 Cimalaka</td></tr>
-                            </table>
-                        </div>
-                        <div class="qr-box">
-                            <img src="${qr.toDataURL('image/png')}"><br>
-                            <span style="font-size: 7pt; font-weight: bold;">SCAN QR ABSEN</span>
-                        </div>
-                    </div>
-                </div>
-
-                <table class="ttd-table">
-                    <tr>
-                        <td>
-                            Sumedang, ${info.titimangsa}<br><b>Ketua Panitia E-Voting</b>
-                            <div class="space-ttd"></div>
-                            <b>${info.ketua}</b><br>
-                            NIS. ${info.nisn}
-                        </td>
-                    </tr>
-                </table>
-            </div>
-            `;
-
-            if (i < listSiswa.length - 1 && i % 2 === 0) {
-                htmlContent += `<div class="divider"></div>`;
-            } else if (i < listSiswa.length - 1 && i % 2 !== 0) {
-                htmlContent += `<div style="page-break-after: always;"></div>`;
-            }
-        }
-
-        htmlContent += `<script>window.onload = function() { window.print(); };<\/script></body></html>`;
         printWindow.document.write(htmlContent);
         printWindow.document.close();
     }
@@ -861,17 +974,29 @@
         let filtered = dataSiswa.filter(s => {
             let matchK = (filterKelas === 'ALL') || (s.kelas === filterKelas);
             let matchS = true;
-            if(filterStatus === 'BELUM') matchS = !s.hasVoted;
-            if(filterStatus === 'SUDAH') matchS = s.hasVoted;
+            if (filterStatus === 'BELUM') matchS = !s.hasVoted;
+            if (filterStatus === 'SUDAH') matchS = s.hasVoted;
             return matchK && matchS;
         });
 
-        if(filtered.length === 0) return Swal.fire('Data Kosong', 'Tidak ada data pemilih yang sesuai kriteria filter.', 'info');
+        if (filtered.length === 0) return Swal.fire('Data Kosong', 'Tidak ada data pemilih yang sesuai kriteria filter.', 'info');
 
         let statusText = filterStatus === 'ALL' ? 'SEMUA PEMILIH' : (filterStatus === 'SUDAH' ? 'PEMILIH SUDAH MEMILIH' : 'PEMILIH BELUM MEMILIH');
         const logoOsisUrl = "https://www.dropbox.com/scl/fi/blt4cfhsjxfm4afd82g6o/Logo-Dll-3.png?rlkey=uz8fu7x6d1snrqfsmw3r5lqw8&st=ljyg9gln&raw=1";
 
         let printWindow = window.open('', '_blank');
+        if (!printWindow) return Swal.fire('Popup Diblokir', 'Izinkan popup browser untuk mencetak.', 'warning');
+
+        const rows = filtered.map((s, idx) => `
+            <tr>
+                <td style="text-align: center;">${idx + 1}</td>
+                <td>${s.nisn}</td>
+                <td>${s.nama}</td>
+                <td style="text-align: center;">${s.kelas}</td>
+                <td style="text-align: center; font-weight: bold; color: ${s.hasVoted ? 'green' : 'red'};">${s.hasVoted ? 'SUDAH' : 'BELUM'}</td>
+            </tr>
+        `).join('');
+
         let htmlContent = `
         <html>
         <head>
@@ -916,23 +1041,7 @@
                         <th style="width: 15%;">Status</th>
                     </tr>
                 </thead>
-                <tbody>
-        `;
-
-        filtered.forEach((s, idx) => {
-            htmlContent += `
-                <tr>
-                    <td style="text-align: center;">${idx + 1}</td>
-                    <td>${s.nisn}</td>
-                    <td>${s.nama}</td>
-                    <td style="text-align: center;">${s.kelas}</td>
-                    <td style="text-align: center; font-weight: bold; color: ${s.hasVoted ? 'green' : 'red'};">${s.hasVoted ? 'SUDAH' : 'BELUM'}</td>
-                </tr>
-            `;
-        });
-
-        htmlContent += `
-                </tbody>
+                <tbody>${rows}</tbody>
             </table>
 
             <div class="ttd-container">
@@ -966,20 +1075,45 @@
 
     // --- CETAK REKAPITULASI HASIL VOTING PASLON ---
     function executeCetakRekapitulasi(info) {
-        if(dataKandidat.length === 0) return Swal.fire('Gagal', 'Data kandidat belum tersedia.', 'error');
+        if (dataKandidat.length === 0) return Swal.fire('Gagal', 'Data kandidat belum tersedia.', 'error');
 
         const totalDPT = dataSiswa.length;
         const totalMasuk = dataVoting.length;
-        const totalBelum = totalDPT - totalMasuk;
+        const totalBelum = Math.max(0, totalDPT - totalMasuk);
         const persentasePartisipasi = totalDPT > 0 ? ((totalMasuk / totalDPT) * 100).toFixed(2) : 0;
 
-        const voteCount = {}; 
+        const voteCount = {};
         dataKandidat.forEach(k => voteCount[k.id] = 0);
-        dataVoting.forEach(v => { if(voteCount[v.kandidatId] !== undefined) voteCount[v.kandidatId]++; });
+        dataVoting.forEach(v => { if (voteCount[v.kandidatId] !== undefined) voteCount[v.kandidatId]++; });
 
         const logoOsisUrl = "https://www.dropbox.com/scl/fi/blt4cfhsjxfm4afd82g6o/Logo-Dll-3.png?rlkey=uz8fu7x6d1snrqfsmw3r5lqw8&st=ljyg9gln&raw=1";
+        const sortedKandidat = [...dataKandidat].sort((a, b) => a.id - b.id);
 
         let printWindow = window.open('', '_blank');
+        if (!printWindow) return Swal.fire('Popup Diblokir', 'Izinkan popup browser untuk mencetak.', 'warning');
+
+        const paslonRows = sortedKandidat.map(k => {
+            const votes = voteCount[k.id] || 0;
+            const pct = totalMasuk > 0 ? ((votes / totalMasuk) * 100).toFixed(2) : 0;
+            return `
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">0${k.id}</td>
+                    <td><b>Ketua:</b> ${k.ketua}<br><b>Wakil:</b> ${k.wakil}</td>
+                    <td style="text-align: center; font-weight: bold;">${votes} Suara</td>
+                    <td style="text-align: center; font-weight: bold;">${pct}%</td>
+                </tr>
+            `;
+        }).join('');
+
+        const saksiCells = sortedKandidat.map(k => `
+            <td style="width: 50%; padding-top: 15px;">
+                <b>Saksi / Paslon No. 0${k.id}</b><br>
+                <span style="font-size:9pt;">(${k.ketua} & ${k.wakil})</span>
+                <div class="space-ttd"></div>
+                <b>____________________________</b>
+            </td>
+        `).join('');
+
         let htmlContent = `
         <html>
         <head>
@@ -1036,24 +1170,7 @@
                         <th style="width: 25%;">Persentase Suara</th>
                     </tr>
                 </thead>
-                <tbody>
-        `;
-
-        dataKandidat.sort((a,b) => a.id - b.id).forEach(k => {
-            const votes = voteCount[k.id] || 0;
-            const pct = totalMasuk > 0 ? ((votes / totalMasuk) * 100).toFixed(2) : 0;
-            htmlContent += `
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">0${k.id}</td>
-                    <td><b>Ketua:</b> ${k.ketua}<br><b>Wakil:</b> ${k.wakil}</td>
-                    <td style="text-align: center; font-weight: bold;">${votes} Suara</td>
-                    <td style="text-align: center; font-weight: bold;">${pct}%</td>
-                </tr>
-            `;
-        });
-
-        htmlContent += `
-                </tbody>
+                <tbody>${paslonRows}</tbody>
             </table>
 
             <p>Demikian Berita Acara Rekapitulasi Perolehan Suara ini dibuat dengan sebenarnya dan disetujui bersama oleh para pihak yang bersangkutan.</p>
@@ -1075,22 +1192,7 @@
                             NIS. ${info.nisn}
                         </td>
                     </tr>
-                    <tr>
-        `;
-
-        dataKandidat.sort((a,b) => a.id - b.id).forEach((k) => {
-            htmlContent += `
-                        <td style="width: 50%; padding-top: 15px;">
-                            <b>Saksi / Paslon No. 0${k.id}</b><br>
-                            <span style="font-size:9pt;">(${k.ketua} & ${k.wakil})</span>
-                            <div class="space-ttd"></div>
-                            <b>____________________________</b>
-                        </td>
-            `;
-        });
-
-        htmlContent += `
-                    </tr>
+                    <tr>${saksiCells}</tr>
                 </table>
             </div>
 
@@ -1104,19 +1206,22 @@
     }
 
     function updateLiveBoard() {
-        const total = dataSiswa.length, masuk = dataVoting.length, belum = total - masuk;
+        const total = dataSiswa.length, masuk = dataVoting.length, belum = Math.max(0, total - masuk);
         document.getElementById('stat-total-pemilih').innerText = total;
         document.getElementById('stat-suara-masuk').innerText = masuk;
         document.getElementById('stat-belum-memilih').innerText = belum;
 
         const voteCount = {}; dataKandidat.forEach(k => voteCount[k.id] = 0);
-        dataVoting.forEach(v => { if(voteCount[v.kandidatId] !== undefined) voteCount[v.kandidatId]++; });
+        dataVoting.forEach(v => { if (voteCount[v.kandidatId] !== undefined) voteCount[v.kandidatId]++; });
         
         const sortedKandidat = [...dataKandidat].sort((a, b) => a.id - b.id);
         const labels = sortedKandidat.map(k => `Paslon ${k.id}`);
         const data = sortedKandidat.map(k => voteCount[k.id]);
 
-        if(votingChart) votingChart.destroy();
+        if (votingChart) {
+            votingChart.destroy();
+            votingChart = null;
+        }
         const ctx = document.getElementById('votingChart').getContext('2d');
         const gradients = sortedKandidat.map((_, i) => {
             const c = [['#2563eb', '#1e3a8a'],['#10b981', '#064e3b'],['#f59e0b', '#78350f'],['#ef4444', '#7f1d1d'],['#8b5cf6', '#4c1d95']];
@@ -1129,7 +1234,7 @@
             data: { labels: labels, datasets: [{ data: data, backgroundColor: gradients, borderRadius: {topLeft:8, topRight:8}, barPercentage: 0.45 }] },
             options: {
                 responsive: true, maintainAspectRatio: false,
-                animation: { y: { duration: 1000, easing: 'easeOutQuart' } },
+                animation: false,
                 layout: { padding: { top: 25 } },
                 plugins: {
                     legend: { display: false },
@@ -1141,7 +1246,7 @@
                     }
                 },
                 scales: {
-                    y: { beginAtZero: true, grid: { borderDash: [4,4], drawBorder: false }, ticks: { stepSize: 1, font:{size:11} } },
+                    y: { beginAtZero: true, grid: { borderDash: [4,4], drawBorder: false }, ticks: { precision: 0, font:{size:11} } },
                     x: { grid: { display: false }, ticks: { font:{size:12, weight:'600'} } }
                 }
             }
@@ -1149,21 +1254,19 @@
 
         const cardContainer = document.getElementById('liveboard-kandidat-cards');
         if (cardContainer) {
-            cardContainer.innerHTML = '';
-            let maxVotes = Math.max(...Object.values(voteCount));
-
-            sortedKandidat.forEach(k => {
+            let maxVotes = Math.max(...Object.values(voteCount), 0);
+            const cardsHtml = sortedKandidat.map(k => {
                 const votes = voteCount[k.id] || 0;
                 const percentage = masuk > 0 ? ((votes / masuk) * 100).toFixed(1) : 0;
                 const isLeading = votes > 0 && votes === maxVotes;
-                const fotoUrl = k.foto ? k.foto : 'https://via.placeholder.com/150?text=No+Foto';
+                const fotoUrl = formatFotoUrl(k.foto, 'https://via.placeholder.com/150?text=No+Foto');
 
-                cardContainer.innerHTML += `
+                return `
                     <div class="bg-white rounded-xl border ${isLeading ? 'border-yellow-400 ring-2 ring-yellow-400/50 shadow-md' : 'border-gray-200'} p-3 md:p-4 relative overflow-hidden flex flex-col justify-between">
                         ${isLeading ? '<div class="absolute top-0 right-0 bg-yellow-400 text-blue-900 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-bl-lg shadow"><i class="fas fa-crown mr-1"></i> Unggul</div>' : ''}
                         <div>
                             <div class="flex items-center space-x-3 mb-3">
-                                <img src="${fotoUrl}" alt="Foto Paslon ${k.id}" class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border-2 border-blue-600 shadow-sm flex-shrink-0">
+                                <img src="${fotoUrl}" loading="lazy" alt="Foto Paslon ${k.id}" class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border-2 border-blue-600 shadow-sm flex-shrink-0" onerror="this.src='https://via.placeholder.com/150?text=0${k.id}'">
                                 <div class="overflow-hidden">
                                     <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">PASLON 0${k.id}</span>
                                     <h4 class="font-bold text-gray-800 text-sm md:text-base leading-tight mt-1 truncate">${k.ketua}</h4>
@@ -1176,13 +1279,14 @@
                                     <span class="text-base font-bold text-blue-600">${percentage}%</span>
                                 </div>
                                 <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden border">
-                                    <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${percentage}%"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 `;
             });
+            cardContainer.innerHTML = cardsHtml.join('');
         }
     }
 
@@ -1203,7 +1307,11 @@
         });
     }
 
-    fetchData();
+    // Inisialisasi: ambil data dulu baru jalankan kamera agar tidak berat di awal
+    window.addEventListener('DOMContentLoaded', async () => {
+        await fetchData(false);
+        startScanner();
+    });
 </script>
 </body>
 </html>

@@ -762,28 +762,72 @@
         let printWindow = window.open('', '_blank');
         if (!printWindow) return Swal.fire('Popup Diblokir', 'Izinkan popup browser untuk mencetak.', 'warning');
 
-        const cards = dataToPrint.map(s => {
-            let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 130, level: 'H' });
-            return `
-                <div class="card"><div class="header">KARTU PEMILIH E-VOTING</div><div class="sub-header">OSIS SMAN 2 CIMALAKA</div>
-                <div class="qr-container"><img src="${qr.toDataURL('image/png')}"></div>
-                <div class="nama">${s.nama}</div><div class="info">${s.nisn} | ${s.kelas}</div>
-                <div class="note">* Berlaku 1 kali di bilik suara.<br>* Jaga kerahasiaan kartu.</div></div>`;
-        });
+        // Bagi tepat 6 kartu per lembar A4 (2 kolom x 3 baris)
+        const pagesHtml = [];
+        for (let i = 0; i < dataToPrint.length; i += 6) {
+            const chunk = dataToPrint.slice(i, i + 6);
+            const cards = chunk.map(s => {
+                let qr = new QRious({ value: `EVOTING-${s.nisn}`, size: 140, level: 'H' });
+                return `
+                    <div class="card">
+                        <div class="card-top">
+                            <div class="header">KARTU PEMILIH E-VOTING</div>
+                            <div class="sub-header">OSIS SMAN 2 CIMALAKA</div>
+                        </div>
+                        <div class="qr-container"><img src="${qr.toDataURL('image/png')}"></div>
+                        <div class="card-bottom">
+                            <div class="nama">${s.nama}</div>
+                            <div class="info">${s.nisn} | ${s.kelas}</div>
+                            <div class="note">* Berlaku 1 kali di bilik suara.<br>* Jaga kerahasiaan kartu.</div>
+                        </div>
+                    </div>`;
+            });
+            pagesHtml.push(`<div class="page-sheet">${cards.join('')}</div>`);
+        }
 
         let htmlContent = `
-        <html><head><title>Kartu Pemilih</title>
+        <html><head><title>Kartu Pemilih (6/Lembar A4)</title>
         <style>
-            @page { size: A4; margin: 10mm; } body { font-family: Arial, sans-serif; }
-            .grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
-            .card { width: calc(50% - 10px); border: 2px dashed #000; margin-bottom: 20px; padding: 15px; text-align: center; page-break-inside: avoid;}
-            .header { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
-            .sub-header { font-size: 12px; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
-            .nama { font-size: 16px; font-weight: bold; margin: 5px 0; }
-            .info { font-size: 13px; margin-bottom: 10px; }
-            .qr-container { display: flex; justify-content: center; margin-bottom: 5px; }
-            .note { font-size: 10px; color: #555; } img { border: 1px solid #ddd; padding: 5px; }
-        </style></head><body><div class="grid">${cards.join('')}</div><script>window.onload=function(){window.print();};<\/script></body></html>`;
+            @page { size: A4 portrait; margin: 8mm; }
+            * { box-sizing: border-box; }
+            body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+            .page-sheet {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                gap: 6mm;
+                width: 100%;
+                height: 277mm;
+                page-break-after: always;
+                break-after: page;
+            }
+            .page-sheet:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .card {
+                width: 100%;
+                height: 100%;
+                border: 2px dashed #000;
+                padding: 10px 12px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                overflow: hidden;
+            }
+            .card-top, .card-bottom { width: 100%; }
+            .header { font-size: 14px; font-weight: bold; margin-bottom: 3px; }
+            .sub-header { font-size: 11px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+            .qr-container { display: flex; justify-content: center; align-items: center; margin: 4px 0; }
+            .qr-container img { width: 130px; height: 130px; border: 1px solid #ddd; padding: 4px; }
+            .nama { font-size: 14px; font-weight: bold; margin: 2px 0; line-height: 1.2; }
+            .info { font-size: 12px; margin-bottom: 5px; }
+            .note { font-size: 9.5px; color: #555; line-height: 1.3; }
+        </style></head><body>${pagesHtml.join('')}<script>window.onload=function(){window.print();};<\/script></body></html>`;
         printWindow.document.write(htmlContent); printWindow.document.close();
     }
 
